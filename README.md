@@ -66,17 +66,19 @@ difference() {
 }
 ```
 
-In a terminal with [uv](https://docs.astral.sh/uv/), generate a sample
-drawing in a fresh directory and compare the exported file with it.
+With [uv](https://docs.astral.sh/uv/), generate the reference drawing once
+in a fresh directory. Inspect the exported STL without changing it.
 
 ```sh
-uvx --from mesh-repair-mcp==0.3.0 mesh-repair cad-demo --out plate-check
-uvx --from mesh-repair-mcp==0.3.0 mesh-repair check plate_001.stl --contract plate-check/plate.json --json
+uvx --from mesh-repair-mcp==0.4.0 mesh-repair cad-demo --out plate-check --generate-only
+uvx --from mesh-repair-mcp==0.4.0 mesh-repair auto plate_001.stl --contract plate-check/plate.json --inspect-only
 ```
 
-Set `right_x = 20.5;` in `plate_002.scad` and check the new STL against
-the same drawing. Expect `failed` at 40.5 mm spacing. Correct the hole in
-the next revision. Check slicer settings separately.
+Open `plate_001-review/report.html` to see the measured 40 mm spacing.
+Set `right_x = 20.5;` in `plate_002.scad`, export and repeat the second
+command with `plate_002.stl`. The 40.5 mm spacing exceeds the 40 ± 0.05 mm
+requirement (exit 1). Restore 20 in the next revision and recheck it
+against the same drawing. Check slicer settings separately.
 
 ## File Structure
 
